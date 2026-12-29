@@ -1,0 +1,33 @@
+name: Extract Campus Cart source archive
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract source archive
+        run: |
+          if [ ! -f campus-cart-react.zip ]; then
+            echo "No source archive found; nothing to extract."
+            exit 0
+          fi
+          unzip -q campus-cart-react.zip -d .
+          rm campus-cart-react.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+            exit 0
+          fi
+          git commit -m "Extract Campus Cart React source archive"
+          git push
