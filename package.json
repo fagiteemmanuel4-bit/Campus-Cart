@@ -1,0 +1,6 @@
+{
+  "name":"campus-cart","private":true,"version":"1.0.0","type":"module",
+  "scripts":{"build":"tsc -b && vite build","dev":"vite","test":"vitest run"},
+  "dependencies":{"@vitejs/plugin-react":"latest","vite":"latest","typescript":"latest","react":"latest","react-dom":"latest","pg":"latest","bcryptjs":"latest","jsonwebtoken":"latest"},
+  "devDependencies":{"@types/react":"latest","@types/react-dom":"latest","@types/node":"latest","@types/pg":"latest","@types/jsonwebtoken":"latest","vitest":"latest"}
+}
