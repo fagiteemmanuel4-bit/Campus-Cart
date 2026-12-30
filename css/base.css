@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap");
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:#FFE29A;font:14px/1.5 Figtree,system-ui,sans-serif;color:#000}
+#app{max-width:430px;margin:auto;background:#fff;min-height:100dvh;display:flex;flex-direction:column;animation:in .25s}
+@keyframes in{from{opacity:0}}
+a{color:inherit;text-decoration:none}
+h1{font-size:28px;line-height:1.2}h2{font-size:18px;margin:20px 0 8px}
+header{background:#FFB900;padding:calc(16px + env(safe-area-inset-top)) 24px 24px;border-radius:0 0 30px 30px}
+.back{display:inline-block;font-size:26px;padding-right:20px}
+main{flex:1;padding:16px 24px 32px}
+button,.btn,input,textarea{font:600 15px Figtree,system-ui,sans-serif;border:0;border-radius:28px;min-height:50px;width:100%;color:#000;background:#f4f4f4;padding:0 20px}
+textarea{padding:14px 20px}input,textarea{font-weight:400;margin-top:10px}
+button,.btn{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}
+.k{background:#000;color:#fff}.y{background:#FFB900}
+.pick{justify-content:space-between;font-weight:400}.pick:after{content:"⌄"}
+:focus-visible{outline:3px solid #1a56db}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
