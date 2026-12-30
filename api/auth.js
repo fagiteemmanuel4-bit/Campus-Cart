@@ -8,6 +8,7 @@ export default async function handler(req,res){
  try{
   if(req.method==="GET"){const token=parseCookie(req,cookieName);if(!token)return send(res,200,{user:null});const payload=jwt.verify(token,tokenKey());const {rows}=await db().query("SELECT id,full_name,email,role FROM users WHERE id=$1",[payload.sub]);return send(res,200,{user:rows[0]||null});}
   const {mode,email,password,full_name}=req.body||{};
+  if(mode==="logout"){res.setHeader("Set-Cookie",`${cookieName}=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0${process.env.NODE_ENV==="production"?"; Secure":""}`);return send(res,200,{user:null});}
   if(typeof email!=="string"||!/^\S+@\S+\.\S+$/.test(email.trim())||typeof password!=="string"||password.length<8||password.length>128)return send(res,400,{error:"Enter a valid email and a password of 8–128 characters"});
   const normalized=email.trim().toLowerCase();
   let user;
