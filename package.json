@@ -16,7 +16,9 @@
     "react-dom": "19.3.1",
     "pg": "8.23.1",
     "bcryptjs": "3.0.3",
-    "jsonwebtoken": "9.0.3"
+    "jsonwebtoken": "9.0.3",
+    "@neon/auth": "^0.8.1",
+    "jose": "^6.1.0"
   },
   "devDependencies": {
     "@types/react": "19.3.4",
