@@ -1,14 +1,12 @@
 import { createAuthClient } from "@neon/auth";
-import { BetterAuthReactAdapter } from "@neon/auth/react/adapters";
 
 const authUrl = import.meta.env.VITE_NEON_AUTH_URL;
 if (!authUrl) {
   console.error("VITE_NEON_AUTH_URL is missing; Neon authentication is unavailable.");
 }
 
-export const authClient = createAuthClient(authUrl, {
-  adapter: BetterAuthReactAdapter(),
-});
+// Use the vanilla Better Auth method surface so emailOtp and token() are fully typed.
+export const authClient = createAuthClient(authUrl);
 
 export async function apiFetch(input: RequestInfo | URL, init: RequestInit = {}) {
   const { data, error } = await authClient.token();
