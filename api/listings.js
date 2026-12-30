@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import {db,send,method,parseCookie} from "./_db.js";
+import {db,send,method,parseCookie} from "../lib/db.js";
 const cookieName="cc_session";
 function identity(req){const secret=process.env.JWT_SECRET;if(!secret||secret.length<32)throw new Error("JWT_SECRET missing");const token=parseCookie(req,cookieName);if(!token)throw new Error("Unauthorized");return jwt.verify(token,secret,{issuer:"campus-cart",audience:"campus-cart"});}
 export default async function handler(req,res){
