@@ -7,9 +7,11 @@ if (!authUrl) {
 
 // Use the vanilla Better Auth method surface so emailOtp and token() are fully typed.
 export const authClient = createAuthClient(authUrl);
+// Managed Auth exposes these configured plugin methods at runtime; the SDK typings currently omit them.
+export const authExtensions = authClient as any;
 
 export async function apiFetch(input: RequestInfo | URL, init: RequestInit = {}) {
-  const { data, error } = await authClient.token();
+  const { data, error } = await authExtensions.token();
   if (error || !data?.token) throw new Error("Please sign in with a verified email to continue.");
   const headers = new Headers(init.headers);
   headers.set("Authorization", `Bearer ${data.token}`);
