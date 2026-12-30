@@ -1,0 +1,210 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/appeal.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/audience.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/banned.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/browse.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/edit.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/feed.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/forgot.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/help.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/house.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/legal.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/listing.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/me.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/mine.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/mylistings.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/notifications.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/onboarding.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pass.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/payment.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/post.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/promote.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/published.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/report.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/reported.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/saved.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/search.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/seller.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/signin.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/signup.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sponsored.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/subscribe.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/success.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/suspended.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/verify.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/welcome.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}
