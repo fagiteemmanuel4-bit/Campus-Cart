@@ -1,12 +1,12 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import {db,send,method,parseCookie} from "./_db.js";
+import {db,send,method,parseCookie} from "../lib/db.js";
 const cookieName="cc_session";
 const tokenKey=()=>{if(!process.env.JWT_SECRET||process.env.JWT_SECRET.length<32)throw new Error("JWT_SECRET must be configured with at least 32 characters");return process.env.JWT_SECRET;};
 export default async function handler(req,res){
  if(!method(req,res,["GET","POST"]))return;
  try{
-  if(req.method==="GET"){const token=parseCookie(req,cookieName);if(!token)return send(res,200,{user:null});const payload=jwt.verify(token,tokenKey());const {rows}=await db().query("SELECT id,full_name,email,role FROM users WHERE id=$1",[payload.sub]);return send(res,200,{user:rows[0]||null});}
+  if(req.method==="GET"){const token=parseCookie(req,cookieName);if(!token)return send(res,200,{user:null});try{const payload=jwt.verify(token,tokenKey(),{issuer:"campus-cart",audience:"campus-cart"});const {rows}=await db().query("SELECT id,full_name,email,role FROM users WHERE id=$1",[payload.sub]);return send(res,200,{user:rows[0]||null});}catch{res.setHeader("Set-Cookie",`${cookieName}=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0${process.env.NODE_ENV==="production"?"; Secure":""}`);return send(res,200,{user:null});}}
   const {mode,email,password,full_name}=req.body||{};
   if(mode==="logout"){res.setHeader("Set-Cookie",`${cookieName}=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0${process.env.NODE_ENV==="production"?"; Secure":""}`);return send(res,200,{user:null});}
   if(typeof email!=="string"||!/^\S+@\S+\.\S+$/.test(email.trim())||typeof password!=="string"||password.length<8||password.length>128)return send(res,400,{error:"Enter a valid email and a password of 8–128 characters"});
